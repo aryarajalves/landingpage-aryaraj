@@ -1,0 +1,118 @@
+/* =========================================
+   IaChatSimulator.css — Simulador de Chat com IA no WhatsApp
+   ========================================= */
+
+/* Simulador de Chat com IA */
+.ia-phone-card {
+  max-width: 310px;
+  margin: 0 auto;
+  border: 7px solid #1e1b4b;
+  border-radius: 30px;
+  background: #0f172a;
+  box-shadow: 0 16px 36px -8px rgba(124, 58, 237, 0.22), 0 8px 20px rgba(0, 0, 0, 0.16);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.ia-phone-header {
+  background: #1e1b4b;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.ia-phone-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #7c3aed 0%, #059669 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+}
+
+.ia-phone-chat-body {
+  padding: 12px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background-color: #efeae2;
+  background-image: radial-gradient(rgba(0, 0, 0, 0.05) 1px, transparent 0);
+  background-size: 16px 16px;
+  max-height: 440px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.15) transparent;
+}
+
+.ia-phone-chat-body::-webkit-scrollbar {
+  width: 4px;
+}
+
+.ia-phone-chat-body::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.15);
+  border-radius: 9999px;
+}
+
+.ia-bubble {
+  max-width: 90%;
+  padding: 7px 10px;
+  border-radius: 10px;
+  font-size: 0.76rem;
+  line-height: 1.35;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+
+.ia-bubble p {
+  margin: 0;
+  font-weight: 500;
+}
+
+.ia-bubble-lead {
+  align-self: flex-end;
+  background: #d9fdd3;
+  color: #111b21;
+  border: 1px solid #c7f2be;
+  border-top-right-radius: 2px;
+}
+
+.ia-bubble-agent {
+  align-self: flex-start;
+  background: #ffffff;
+  color: #111b21;
+  border: 1px solid #e2e8f0;
+  border-top-left-radius: 2px;
+}
+
+.ia-bubble-time {
+  font-size: 0.58rem;
+  color: #667781;
+  text-align: right;
+  margin-top: 3px;
+  display: block;
+}
+
+.ia-system-badge {
+  align-self: center;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  color: #475569;
+  font-size: 0.65rem;
+  padding: 3px 8px;
+  border-radius: 9999px;
+  font-weight: 600;
+  margin: 2px 0;
+}
+
+@media (max-width: 640px) {
+  .ia-phone-card {
+    width: 100%;
+    max-width: 330px;
+    border-width: 5px;
+    border-radius: 24px;
+  }
+}
