@@ -22,6 +22,7 @@ import { trackClick } from '../utils/tracking';
 import FloatingWhatsApp from '../components/FloatingWhatsApp';
 import About from '../components/About';
 import Footer from '../components/Footer';
+import AppsShowcase from '../components/AppsShowcase';
 
 interface AppFaqItem {
   question: string;
@@ -255,6 +256,9 @@ const AppsInfoprodutoPage: React.FC = () => {
           </div>
         </div>
       </section>
+
+      {/* Showcase Real de Plataformas e Aplicativos em Produção */}
+      <AppsShowcase />
 
       {/* Seção: Exemplos de Aplicativos que Criamos */}
       <section id="solucoes" style={{ padding: '80px 0', background: '#ffffff' }}>

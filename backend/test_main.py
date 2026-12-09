@@ -65,3 +65,30 @@ def test_admin_stats_authorized_success():
     assert "totals" in response.json()
     assert "button_distribution" in response.json()
     assert "page_distribution" in response.json()
+
+
+def test_spa_fallback_apioficial(tmp_path, monkeypatch):
+    import main
+
+    dist_dir = tmp_path / "dist"
+    assets_dir = dist_dir / "assets"
+    assets_dir.mkdir(parents=True)
+    (dist_dir / "index.html").write_text("<html><body>SPA Root</body></html>", encoding="utf-8")
+    (assets_dir / "app.js").write_text("console.log('ok');", encoding="utf-8")
+
+    monkeypatch.setattr(main, "DIST_DIR", dist_dir.resolve())
+
+    # Acesso direto a rota SPA /apioficial deve retornar index.html
+    resp_spa = client.get("/apioficial")
+    assert resp_spa.status_code == 200
+    assert "SPA Root" in resp_spa.text
+
+    # Arquivo estático existente deve ser servido normalmente
+    resp_asset = client.get("/assets/app.js")
+    assert resp_asset.status_code == 200
+    assert "console.log('ok')" in resp_asset.text
+
+    # Rota /api inexistente deve continuar retornando 404 JSON
+    resp_api = client.get("/api/inexistente")
+    assert resp_api.status_code == 404
+    assert "detail" in resp_api.json()

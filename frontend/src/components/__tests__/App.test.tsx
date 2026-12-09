@@ -15,7 +15,7 @@ describe('Componente Principal App e Roteamento', () => {
     window.location = originalLocation;
   });
 
-  it('deve renderizar a página Linktree na raiz (/) com título, descrição e botão para /apioficial', () => {
+  it('deve renderizar a página Linktree na raiz (/) com foco em Diagnóstico Técnico e Message Match', () => {
     window.location = {
       ...originalLocation,
       pathname: '/',
@@ -23,11 +23,28 @@ describe('Componente Principal App e Roteamento', () => {
 
     render(<App />);
     expect(screen.getByTestId('linktree-page')).toBeInTheDocument();
-    expect(document.title).toBe('Serviços');
-    expect(screen.getAllByText(/Aryaraj/i).length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/Serviços/i).length).toBeGreaterThan(0);
-    expect(screen.getByText(/Desenvolvemos Tecnologia para o seu projeto de infoproduto/i)).toBeInTheDocument();
+    expect(screen.getByAltText('Aryaraj')).toHaveAttribute('src', '/aryaraj-perfil.jpg');
+    expect(document.title).toContain('Diagnóstico Técnico');
+    expect(screen.getByTestId('linktree-badge')).toBeInTheDocument();
+    expect(screen.getByText(/Diagnóstico Estratégico & Técnico/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/Diagnóstico Técnico/i).length).toBeGreaterThan(0);
+    expect(screen.getByText(/Identifique onde sua operação de infoproduto está travando escala/i)).toBeInTheDocument();
     
+    // Botão de ouro / Hero CTA de Diagnóstico
+    const diagBtn = screen.getByTestId('linktree-btn-diagnostico');
+    expect(diagBtn).toBeInTheDocument();
+    expect(diagBtn).toHaveAttribute('href', expect.stringContaining('wa.me'));
+    expect(screen.getByText(/Agendar Diagnóstico da Operação/i)).toBeInTheDocument();
+
+    // Filtro de público, explicação do diagnóstico e apresentação
+    expect(screen.getByTestId('linktree-audience-filter')).toBeInTheDocument();
+    expect(screen.getByTestId('linktree-diagnostic-info')).toBeInTheDocument();
+    expect(screen.getByText(/O que você leva em 30 min/i)).toBeInTheDocument();
+    expect(screen.getByTestId('linktree-about-card')).toBeInTheDocument();
+
+    // Divisor de soluções secundárias
+    expect(screen.getByTestId('linktree-divider')).toBeInTheDocument();
+
     const apiBtn = screen.getByTestId('linktree-btn-apioficial');
     expect(apiBtn).toBeInTheDocument();
     expect(apiBtn).toHaveAttribute('href', '/apioficial');
@@ -38,13 +55,13 @@ describe('Componente Principal App e Roteamento', () => {
     expect(iaBtn).toHaveAttribute('href', '/agente-whatsapp');
     expect(screen.getByText(/Implementação de IA no WhatsApp/i)).toBeInTheDocument();
 
-    // Botões em breve (1 restante agora: co-produção)
+    // Botão de Aplicativos
     const appsBtn = screen.getByTestId('linktree-btn-apps');
     expect(appsBtn).toBeInTheDocument();
     expect(appsBtn).toHaveAttribute('href', '/aplicativos');
     expect(screen.getByText(/Criação de Aplicativos/i)).toBeInTheDocument();
 
-    // Botão de Co-Produção Tecnológica (agora ativo)
+    // Botão de Co-Produção Tecnológica
     const coproducaoBtn = screen.getByTestId('linktree-btn-coproducao');
     expect(coproducaoBtn).toBeInTheDocument();
     expect(coproducaoBtn).toHaveAttribute('href', '/coproducao');
@@ -54,6 +71,21 @@ describe('Componente Principal App e Roteamento', () => {
     expect(screen.getByText(/60\.204\.548 ARYARAJ ALVES FERNANDES - CNPJ 60\.204\.548\/0001-85/i)).toBeInTheDocument();
     expect(screen.getByText(/Política de Privacidade/i)).toBeInTheDocument();
     expect(screen.getByText(/Termos de Uso/i)).toBeInTheDocument();
+  });
+
+  it('deve disparar tracking ao clicar no botão de Diagnóstico no WhatsApp', () => {
+    const trackSpy = vi.spyOn(tracking, 'trackClick').mockImplementation(() => {});
+    window.location = {
+      ...originalLocation,
+      pathname: '/',
+    } as any;
+
+    render(<App />);
+    const diagBtn = screen.getByTestId('linktree-btn-diagnostico');
+    fireEvent.click(diagBtn);
+
+    expect(trackSpy).toHaveBeenCalledWith('linktree_btn_diagnostico');
+    trackSpy.mockRestore();
   });
 
   it('deve navegar para a página de Aplicativos ao clicar no botão correspondente do Linktree', () => {

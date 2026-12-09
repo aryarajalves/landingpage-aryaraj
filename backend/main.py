@@ -1,4 +1,5 @@
 import os
+from pathlib import Path
 import uvicorn
 import logging
 import datetime
@@ -177,10 +178,32 @@ def admin_stats(request: Request, period: str = "day", admin_user: str = Depends
     stats = get_aggregated_stats(period)
     return stats
 
-# Servir arquivos estáticos do frontend (se a pasta dist existir)
-from fastapi.staticfiles import StaticFiles
-if os.path.exists("dist"):
-    app.mount("/", StaticFiles(directory="dist", html=True), name="static")
+# Servir arquivos estáticos e rotas SPA do frontend (se a pasta dist existir)
+DIST_DIR = Path("dist").resolve()
+
+
+@app.get("/{full_path:path}")
+def serve_spa(full_path: str):
+    """
+    Serve arquivos estáticos da pasta dist ou faz fallback para index.html (roteamento SPA).
+    Garante que acessos diretos a /apioficial, /agente-whatsapp, etc. funcionem em produção.
+    """
+    if full_path == "api" or full_path.startswith("api/"):
+        raise HTTPException(status_code=404, detail="Endpoint não encontrado.")
+
+    if not DIST_DIR.exists():
+        raise HTTPException(status_code=404, detail="Frontend não compilado.")
+
+    if full_path:
+        candidate = (DIST_DIR / full_path).resolve()
+        if candidate.is_relative_to(DIST_DIR) and candidate.is_file():
+            return FileResponse(candidate)
+
+    index_file = DIST_DIR / "index.html"
+    if index_file.is_file():
+        return FileResponse(index_file)
+
+    raise HTTPException(status_code=404, detail="Página não encontrada.")
 
 # Inicializador do uvicorn (executado quando o script roda diretamente)
 if __name__ == "__main__":

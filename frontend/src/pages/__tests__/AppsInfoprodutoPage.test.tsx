@@ -44,6 +44,14 @@ describe('AppsInfoprodutoPage Component', () => {
     expect(screen.getByText(/integrar uma IA exclusiva/i)).toBeInTheDocument();
   });
 
+  it('deve renderizar a seção de Showcase de projetos reais em produção (Astrowake)', () => {
+    render(<AppsInfoprodutoPage />);
+
+    expect(screen.getByTestId('apps-showcase')).toBeInTheDocument();
+    expect(screen.getByText(/Veja por Dentro de uma/i)).toBeInTheDocument();
+    expect(screen.getByText(/Comunidade Astrowake/i)).toBeInTheDocument();
+  });
+
   it('deve exibir os tipos de aplicativos desenvolvidos', () => {
     render(<AppsInfoprodutoPage />);
 

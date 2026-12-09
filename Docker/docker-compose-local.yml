@@ -40,7 +40,7 @@ services:
       POSTGRES_PASSWORD: aryaraj_password
       POSTGRES_DB: aryaraj_stats
     ports:
-      - "5432:5432"
+      - "5439:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
 

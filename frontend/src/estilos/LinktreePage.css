@@ -12,13 +12,13 @@
 
 .linktree-card {
   width: calc(100% - 32px);
-  max-width: 480px;
+  max-width: 500px;
   margin: 0 auto;
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border-radius: 28px;
-  padding: 44px 32px;
+  padding: 40px 30px;
   box-shadow: 0 20px 45px -10px rgba(217, 119, 6, 0.12), 0 10px 20px -5px rgba(0, 0, 0, 0.04);
   border: 1px solid rgba(252, 211, 77, 0.4);
   display: flex;
@@ -28,16 +28,52 @@
 }
 
 .linktree-avatar {
-  width: 80px;
-  height: 80px;
-  border-radius: 24px;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
   background: linear-gradient(135deg, #059669 0%, #047857 100%);
+  border: 3px solid #34d399;
   display: flex;
   align-items: center;
   justify-content: center;
   color: #ffffff;
-  margin-bottom: 20px;
+  margin-bottom: 16px;
+  overflow: hidden;
   box-shadow: 0 10px 25px rgba(5, 150, 105, 0.25);
+}
+
+.linktree-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.linktree-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #065f46;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 6px rgba(5, 150, 105, 0.08);
+}
+
+.linktree-badge-icon {
+  color: #059669;
+  animation: pulse-sparkle 2s infinite ease-in-out;
+}
+
+@keyframes pulse-sparkle {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.2); opacity: 0.8; }
 }
 
 .linktree-title {
@@ -46,6 +82,7 @@
   color: #1c1917;
   margin-bottom: 12px;
   letter-spacing: -0.02em;
+  line-height: 1.25;
 }
 
 .linktree-title .highlight {
@@ -56,18 +93,31 @@
 }
 
 .linktree-desc {
-  font-size: 1rem;
+  font-size: 0.96rem;
   color: #57534e;
   line-height: 1.55;
-  margin-bottom: 32px;
-  max-width: 400px;
+  margin-bottom: 12px;
+  max-width: 430px;
+}
+
+.linktree-audience-filter {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #065f46;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  border-radius: 12px;
+  padding: 8px 14px;
+  margin-bottom: 22px;
+  max-width: 430px;
+  line-height: 1.45;
 }
 
 .linktree-links {
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
 }
 
 .linktree-btn {
@@ -75,14 +125,14 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 16px 20px;
+  padding: 15px 18px;
   border-radius: 16px;
   background: #ffffff;
   border: 1.5px solid #fcd34d;
   color: #1c1917;
   text-decoration: none;
   font-weight: 600;
-  font-size: 1rem;
+  font-size: 0.98rem;
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   box-shadow: 0 4px 12px rgba(217, 119, 6, 0.08);
 }
@@ -95,18 +145,154 @@
   color: #92400e;
 }
 
-.linktree-btn-main {
-  background: linear-gradient(135deg, #059669 0%, #047857 100%);
-  border: 1.5px solid #059669;
+/* Hero Button - Destaque Absoluto do Diagnóstico (Opção A) */
+.linktree-btn-hero {
+  position: relative;
+  background: linear-gradient(135deg, #059669 0%, #047857 50%, #065f46 100%);
+  border: 2px solid #34d399;
   color: #ffffff;
-  box-shadow: 0 6px 18px rgba(5, 150, 105, 0.25);
+  padding: 20px 20px 18px 20px;
+  margin-top: 4px;
+  box-shadow: 0 10px 25px -4px rgba(5, 150, 105, 0.45), 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
-.linktree-btn-main:hover {
-  background: linear-gradient(135deg, #047857 0%, #065f46 100%);
-  border-color: #047857;
+.linktree-btn-hero:hover {
+  transform: translateY(-3px) scale(1.01);
+  background: linear-gradient(135deg, #047857 0%, #059669 50%, #047857 100%);
+  border-color: #6ee7b7;
   color: #ffffff;
-  box-shadow: 0 10px 24px rgba(5, 150, 105, 0.35);
+  box-shadow: 0 16px 32px -4px rgba(5, 150, 105, 0.55), 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+.linktree-hero-badge {
+  position: absolute;
+  top: -11px;
+  right: 18px;
+  background: #fef3c7;
+  border: 1px solid #fde68a;
+  color: #92400e;
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 3px 10px;
+  border-radius: 9999px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.linktree-btn-hero .hero-icon {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.18);
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.linktree-btn-hero .linktree-btn-title {
+  color: #ffffff;
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.linktree-btn-hero .linktree-btn-sub {
+  color: #d1fae5;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.linktree-hero-arrow {
+  color: #ffffff;
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.linktree-btn-hero:hover .linktree-hero-arrow {
+  transform: translateX(4px);
+}
+
+/* Blocos de Clareza do Diagnóstico & Apresentação */
+.linktree-diagnostic-info,
+.linktree-about-card {
+  width: 100%;
+  text-align: left;
+  border-radius: 14px;
+  padding: 12px 15px;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: #44403c;
+}
+
+.linktree-diagnostic-info {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+}
+
+.linktree-diagnostic-title {
+  margin-bottom: 6px;
+}
+
+.linktree-diagnostic-info strong {
+  color: #065f46;
+}
+
+.linktree-diagnostic-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.linktree-about-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+
+.linktree-about-card strong {
+  color: #0f172a;
+}
+
+/* Divisor de Seção */
+.linktree-divider {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin: 12px 0 4px 0;
+  color: #78716c;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.linktree-divider::before,
+.linktree-divider::after {
+  content: '';
+  flex: 1;
+  border-bottom: 1px solid #e7e5e4;
+}
+
+.linktree-divider span {
+  padding: 0 10px;
+  text-align: center;
+}
+
+/* Botões Secundários */
+.linktree-btn-secondary {
+  background: #ffffff;
+  border: 1.5px solid #e2e8f0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+}
+
+.linktree-btn-secondary:hover {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+  color: #0f172a;
 }
 
 .linktree-btn-content {
@@ -120,6 +306,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
 }
 
 .linktree-btn-text {
@@ -128,61 +315,14 @@
 }
 
 .linktree-btn-title {
-  font-size: 1rem;
+  font-size: 0.98rem;
   font-weight: 700;
 }
 
 .linktree-btn-sub {
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   opacity: 0.85;
   font-weight: 400;
-}
-
-.linktree-btn-disabled {
-  background: #f8fafc;
-  border: 1.5px solid #e2e8f0;
-  color: #64748b;
-  opacity: 0.65;
-  cursor: not-allowed;
-  box-shadow: none;
-  filter: grayscale(0.2);
-}
-
-.linktree-btn-disabled:hover {
-  transform: none;
-  background: #f8fafc;
-  border-color: #cbd5e1;
-  color: #64748b;
-  box-shadow: none;
-}
-
-.linktree-btn-disabled .linktree-btn-icon {
-  color: #94a3b8;
-}
-
-.linktree-btn-disabled .linktree-btn-title {
-  color: #475569;
-}
-
-.linktree-tag-soon {
-  font-size: 0.68rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  background: #f1f5f9;
-  color: #64748b;
-  padding: 3px 8px;
-  border-radius: 9999px;
-  border: 1px solid #e2e8f0;
-}
-
-.linktree-footer {
-  margin-top: 28px;
-  font-size: 0.82rem;
-  color: #78716c;
-  display: flex;
-  align-items: center;
-  gap: 6px;
 }
 
 @media (max-width: 480px) {
@@ -191,30 +331,39 @@
   }
   .linktree-card {
     width: calc(100% - 24px);
-    padding: 32px 16px;
+    padding: 30px 16px;
     border-radius: 22px;
   }
   .linktree-avatar {
-    width: 68px;
-    height: 68px;
-    border-radius: 20px;
-    margin-bottom: 16px;
+    width: 66px;
+    height: 66px;
+    border-radius: 18px;
+    margin-bottom: 14px;
   }
   .linktree-title {
-    font-size: 1.55rem;
+    font-size: 1.5rem;
   }
   .linktree-desc {
-    font-size: 0.92rem;
-    margin-bottom: 24px;
+    font-size: 0.9rem;
+    margin-bottom: 20px;
   }
   .linktree-btn {
     padding: 13px 14px;
     gap: 8px;
   }
+  .linktree-btn-hero {
+    padding: 18px 14px 14px 14px;
+  }
   .linktree-btn-title {
-    font-size: 0.94rem;
+    font-size: 0.92rem;
   }
   .linktree-btn-sub {
-    font-size: 0.74rem;
+    font-size: 0.72rem;
+  }
+  .linktree-hero-badge {
+    top: -10px;
+    right: 12px;
+    font-size: 0.62rem;
+    padding: 2px 8px;
   }
 }
