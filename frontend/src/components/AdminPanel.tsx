@@ -117,7 +117,7 @@ export default function AdminPanel() {
       <div className="admin-login-wrapper">
         <div className="login-card" id="admin-login-box">
           <h2 className="login-title">Acesso Restrito</h2>
-          <p className="login-subtitle">Aryaraj Automações Admin Panel</p>
+          <p className="login-subtitle">Aryaraj Tecnologia Admin Panel</p>
 
           {loginError && <div className="error-msg" id="login-error-message">{loginError}</div>}
 

@@ -6,6 +6,11 @@ import AppsInfoprodutoPage from './pages/AppsInfoprodutoPage';
 import CoproducaoPage from './pages/CoproducaoPage';
 import TermosUsoPage from './pages/TermosUsoPage';
 import PoliticaPrivacidadePage from './pages/PoliticaPrivacidadePage';
+import FerramentasPage from './pages/FerramentasPage';
+import AreaDeMembrosPage from './pages/AreaDeMembrosPage';
+import SmartVslPage from './pages/SmartVslPage';
+import FormularioPersonalizadoPage from './pages/FormularioPersonalizadoPage';
+import ZapJordsPage from './pages/ZapJordsPage';
 import AdminPanel from './components/AdminPanel';
 import { API_URL } from './config';
 
@@ -70,6 +75,31 @@ function App() {
   // Política de Privacidade (/politica-privacidade)
   if (currentPath === '/politica-privacidade' || currentPath === '/politica-privacidade/') {
     return <PoliticaPrivacidadePage onNavigate={navigate} />;
+  }
+
+  // Catálogo central de ferramentas (/ferramentas)
+  if (currentPath === '/ferramentas' || currentPath === '/ferramentas/') {
+    return <FerramentasPage onNavigate={navigate} />;
+  }
+
+  // Página explicativa da Área de Membros (/area-de-membros)
+  if (currentPath === '/area-de-membros' || currentPath === '/area-de-membros/') {
+    return <AreaDeMembrosPage onNavigate={navigate} />;
+  }
+
+  // Página explicativa do SmartVSL (/smartvsl)
+  if (currentPath === '/smartvsl' || currentPath === '/smartvsl/') {
+    return <SmartVslPage onNavigate={navigate} />;
+  }
+
+  // Página explicativa do Formulário Personalizado (/formulario-personalizado)
+  if (currentPath === '/formulario-personalizado' || currentPath === '/formulario-personalizado/') {
+    return <FormularioPersonalizadoPage onNavigate={navigate} />;
+  }
+
+  // Página explicativa do ZapJords (/zapjords)
+  if (currentPath === '/zapjords' || currentPath === '/zapjords/') {
+    return <ZapJordsPage onNavigate={navigate} />;
   }
 
   // Slug da API Oficial (/apioficial)

@@ -8,7 +8,7 @@ interface PoliticaPrivacidadePageProps {
 
 const PoliticaPrivacidadePage: React.FC<PoliticaPrivacidadePageProps> = ({ onNavigate }) => {
   useEffect(() => {
-    document.title = 'Política de Privacidade - Aryaraj Automações';
+    document.title = 'Política de Privacidade - Aryaraj Tecnologia';
     window.scrollTo(0, 0);
   }, []);
 
@@ -97,7 +97,7 @@ const PoliticaPrivacidadePage: React.FC<PoliticaPrivacidadePageProps> = ({ onNav
             60.204.548 ARYARAJ ALVES FERNANDES - CNPJ 60.204.548/0001-85
           </div>
           <div>
-            &copy; 2026 Aryaraj Automações. Todos os direitos reservados.
+            &copy; 2026 Aryaraj Tecnologia. Todos os direitos reservados.
           </div>
         </div>
       </div>

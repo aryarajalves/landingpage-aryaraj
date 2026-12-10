@@ -78,15 +78,17 @@ def test_spa_fallback_apioficial(tmp_path, monkeypatch):
 
     monkeypatch.setattr(main, "DIST_DIR", dist_dir.resolve())
 
-    # Acesso direto a rota SPA /apioficial deve retornar index.html
+    # Acesso direto a rota SPA /apioficial deve retornar index.html sem cache
     resp_spa = client.get("/apioficial")
     assert resp_spa.status_code == 200
     assert "SPA Root" in resp_spa.text
+    assert "no-cache" in resp_spa.headers.get("cache-control", "")
 
-    # Arquivo estático existente deve ser servido normalmente
+    # Arquivo estático com hash em assets/ deve ser servido com cache longo imutável
     resp_asset = client.get("/assets/app.js")
     assert resp_asset.status_code == 200
     assert "console.log('ok')" in resp_asset.text
+    assert "immutable" in resp_asset.headers.get("cache-control", "")
 
     # Rota /api inexistente deve continuar retornando 404 JSON
     resp_api = client.get("/api/inexistente")

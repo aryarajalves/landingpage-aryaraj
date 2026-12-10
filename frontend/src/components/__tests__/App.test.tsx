@@ -42,30 +42,23 @@ describe('Componente Principal App e Roteamento', () => {
     expect(screen.getByText(/O que você leva em 30 min/i)).toBeInTheDocument();
     expect(screen.getByTestId('linktree-about-card')).toBeInTheDocument();
 
-    // Divisor de soluções secundárias
+    // Divisor explicativo e resumo das soluções (sem botões de fuga)
     expect(screen.getByTestId('linktree-divider')).toBeInTheDocument();
+    expect(screen.getByTestId('linktree-solutions-summary')).toBeInTheDocument();
+    expect(screen.getByText(/WhatsApp blindado com IA/i)).toBeInTheDocument();
+    expect(screen.getByText(/Aplicativos para o seu infoproduto/i)).toBeInTheDocument();
+    expect(screen.getByText(/Estrutura técnica completa \(Co-produção ou Serviço\)/i)).toBeInTheDocument();
 
-    const apiBtn = screen.getByTestId('linktree-btn-apioficial');
-    expect(apiBtn).toBeInTheDocument();
-    expect(apiBtn).toHaveAttribute('href', '/apioficial');
+    expect(screen.queryByTestId('linktree-btn-apioficial')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('linktree-btn-ia')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('linktree-btn-apps')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('linktree-btn-coproducao')).not.toBeInTheDocument();
 
-    // Botão ativo de IA
-    const iaBtn = screen.getByTestId('linktree-btn-ia');
-    expect(iaBtn).toBeInTheDocument();
-    expect(iaBtn).toHaveAttribute('href', '/agente-whatsapp');
-    expect(screen.getByText(/Implementação de IA no WhatsApp/i)).toBeInTheDocument();
-
-    // Botão de Aplicativos
-    const appsBtn = screen.getByTestId('linktree-btn-apps');
-    expect(appsBtn).toBeInTheDocument();
-    expect(appsBtn).toHaveAttribute('href', '/aplicativos');
-    expect(screen.getByText(/Criação de Aplicativos/i)).toBeInTheDocument();
-
-    // Botão de Co-Produção Tecnológica
-    const coproducaoBtn = screen.getByTestId('linktree-btn-coproducao');
-    expect(coproducaoBtn).toBeInTheDocument();
-    expect(coproducaoBtn).toHaveAttribute('href', '/coproducao');
-    expect(screen.getByText(/Co-Produção Tecnológica/i)).toBeInTheDocument();
+    // Segundo botão de diagnóstico no final do card
+    const diagBottomBtn = screen.getByTestId('linktree-btn-diagnostico-bottom');
+    expect(diagBottomBtn).toBeInTheDocument();
+    expect(diagBottomBtn).toHaveAttribute('href', expect.stringContaining('wa.me'));
+    expect(screen.getByText(/Agendar Meu Diagnóstico Gratuito/i)).toBeInTheDocument();
 
     // Rodapé oficial no Linktree
     expect(screen.getByText(/60\.204\.548 ARYARAJ ALVES FERNANDES - CNPJ 60\.204\.548\/0001-85/i)).toBeInTheDocument();
@@ -73,7 +66,7 @@ describe('Componente Principal App e Roteamento', () => {
     expect(screen.getByText(/Termos de Uso/i)).toBeInTheDocument();
   });
 
-  it('deve disparar tracking ao clicar no botão de Diagnóstico no WhatsApp', () => {
+  it('deve disparar tracking ao clicar no botão de Diagnóstico no WhatsApp (topo e rodapé)', () => {
     const trackSpy = vi.spyOn(tracking, 'trackClick').mockImplementation(() => {});
     window.location = {
       ...originalLocation,
@@ -81,58 +74,11 @@ describe('Componente Principal App e Roteamento', () => {
     } as any;
 
     render(<App />);
-    const diagBtn = screen.getByTestId('linktree-btn-diagnostico');
-    fireEvent.click(diagBtn);
-
+    fireEvent.click(screen.getByTestId('linktree-btn-diagnostico'));
     expect(trackSpy).toHaveBeenCalledWith('linktree_btn_diagnostico');
-    trackSpy.mockRestore();
-  });
 
-  it('deve navegar para a página de Aplicativos ao clicar no botão correspondente do Linktree', () => {
-    const trackSpy = vi.spyOn(tracking, 'trackClick').mockImplementation(() => {});
-    window.location = {
-      ...originalLocation,
-      pathname: '/',
-    } as any;
-
-    const { container } = render(<App />);
-    const appsBtn = screen.getByTestId('linktree-btn-apps');
-    fireEvent.click(appsBtn);
-
-    expect(trackSpy).toHaveBeenCalledWith('linktree_btn_apps');
-    expect(container.querySelector('.app-page')).toBeInTheDocument();
-    trackSpy.mockRestore();
-  });
-
-  it('deve navegar para a página da API Oficial ao clicar no botão do Linktree', () => {
-    const trackSpy = vi.spyOn(tracking, 'trackClick').mockImplementation(() => {});
-    window.location = {
-      ...originalLocation,
-      pathname: '/',
-    } as any;
-
-    const { container } = render(<App />);
-    const apiBtn = screen.getByTestId('linktree-btn-apioficial');
-    fireEvent.click(apiBtn);
-
-    expect(trackSpy).toHaveBeenCalledWith('linktree_btn_apioficial');
-    expect(container.querySelector('.page-api-oficial')).toBeInTheDocument();
-    trackSpy.mockRestore();
-  });
-
-  it('deve navegar para a página de IA no WhatsApp ao clicar no botão correspondente do Linktree', () => {
-    const trackSpy = vi.spyOn(tracking, 'trackClick').mockImplementation(() => {});
-    window.location = {
-      ...originalLocation,
-      pathname: '/',
-    } as any;
-
-    const { container } = render(<App />);
-    const iaBtn = screen.getByTestId('linktree-btn-ia');
-    fireEvent.click(iaBtn);
-
-    expect(trackSpy).toHaveBeenCalledWith('linktree_btn_ia');
-    expect(container.querySelector('.ia-page')).toBeInTheDocument();
+    fireEvent.click(screen.getByTestId('linktree-btn-diagnostico-bottom'));
+    expect(trackSpy).toHaveBeenCalledWith('linktree_btn_diagnostico_bottom');
     trackSpy.mockRestore();
   });
 
@@ -178,22 +124,6 @@ describe('Componente Principal App e Roteamento', () => {
     const { container } = render(<App />);
     expect(container.querySelector('.app-page')).toBeInTheDocument();
     expect(screen.getByText(/Aryaraj Apps/i)).toBeInTheDocument();
-  });
-
-  it('deve navegar para a página de Co-Produção Tecnológica ao clicar no botão correspondente do Linktree', () => {
-    const trackSpy = vi.spyOn(tracking, 'trackClick').mockImplementation(() => {});
-    window.location = {
-      ...originalLocation,
-      pathname: '/',
-    } as any;
-
-    const { container } = render(<App />);
-    const coBtn = screen.getByTestId('linktree-btn-coproducao');
-    fireEvent.click(coBtn);
-
-    expect(trackSpy).toHaveBeenCalledWith('linktree_btn_coproducao');
-    expect(container.querySelector('.co-page')).toBeInTheDocument();
-    trackSpy.mockRestore();
   });
 
   it('deve renderizar diretamente a página de Co-Produção no slug (/coproducao)', () => {
@@ -276,5 +206,60 @@ describe('Componente Principal App e Roteamento', () => {
     render(<App />);
     expect(screen.getByText(/Acesso Restrito/i)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Entrar no Painel/i })).toBeInTheDocument();
+  });
+
+  it('deve renderizar a página de catálogo na rota (/ferramentas)', () => {
+    window.location = {
+      ...originalLocation,
+      pathname: '/ferramentas',
+    } as any;
+
+    render(<App />);
+    expect(screen.getByTestId('ferramentas-page')).toBeInTheDocument();
+    expect(screen.getByText(/Ferramentas & Páginas de Vendas/i)).toBeInTheDocument();
+  });
+
+  it('deve renderizar a página da Área de Membros na rota (/area-de-membros)', () => {
+    window.location = {
+      ...originalLocation,
+      pathname: '/area-de-membros',
+    } as any;
+
+    render(<App />);
+    expect(screen.getByTestId('area-de-membros-page')).toBeInTheDocument();
+    expect(screen.getByText(/Aryaraj Membros/i)).toBeInTheDocument();
+  });
+
+  it('deve renderizar a página do SmartVSL na rota (/smartvsl)', () => {
+    window.location = {
+      ...originalLocation,
+      pathname: '/smartvsl',
+    } as any;
+
+    render(<App />);
+    expect(screen.getByTestId('smartvsl-page')).toBeInTheDocument();
+    expect(screen.getByText(/Player de Alta Conversão/i)).toBeInTheDocument();
+  });
+
+  it('deve renderizar a página do Formulário Personalizado na rota (/formulario-personalizado)', () => {
+    window.location = {
+      ...originalLocation,
+      pathname: '/formulario-personalizado',
+    } as any;
+
+    render(<App />);
+    expect(screen.getByTestId('formulario-personalizado-page')).toBeInTheDocument();
+    expect(screen.getByText(/Qualificação & Agenda/i)).toBeInTheDocument();
+  });
+
+  it('deve renderizar a página do ZapJords na rota (/zapjords)', () => {
+    window.location = {
+      ...originalLocation,
+      pathname: '/zapjords',
+    } as any;
+
+    render(<App />);
+    expect(screen.getByTestId('zapjords-page')).toBeInTheDocument();
+    expect(screen.getByText(/API Oficial \+ CRM \+ Funis/i)).toBeInTheDocument();
   });
 });

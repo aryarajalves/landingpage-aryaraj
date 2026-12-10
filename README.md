@@ -1,4 +1,4 @@
-# Aryaraj Serviços — Plataforma & Landing Pages Oficiais
+# Aryaraj Tecnologia — Plataforma & Landing Pages Oficiais
 
 Plataforma de alta conversão e infraestrutura tecnológica para infoprodutos e negócios digitais desenvolvida por Aryaraj.
 
@@ -70,12 +70,12 @@ docker exec landing_page_backend pytest
 ## 📦 Imagem de Produção Docker Hub
 
 - **Repositório:** `aryalvesfernandes/landingpageapioficial`
-- **Versão Corrente:** `1.0.7`
+- **Versão Corrente:** `1.0.8`
 - **Comando de Pull:**
   ```bash
-  docker pull aryalvesfernandes/landingpageapioficial:1.0.7
+  docker pull aryalvesfernandes/landingpageapioficial:1.0.8
   ```
 
 ---
 
-Aryaraj Serviços v1.0.7 © 2026 • Tecnologia para Infoprodutos e Negócios Digitais (100% Responsivo Mobile)
+Aryaraj Tecnologia v1.0.8 © 2026 • Tecnologia para Infoprodutos e Negócios Digitais (100% Responsivo Mobile)

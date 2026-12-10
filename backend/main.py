@@ -90,11 +90,24 @@ async def global_exception_handler(request: Request, exc: Exception):
         content={"detail": "Erro interno do servidor. Tente novamente mais tarde."}
     )
 
+def _index_response(index_path: Path) -> FileResponse:
+    """Retorna o index.html sem cache para que novos deploys reflitam imediatamente."""
+    return FileResponse(
+        index_path,
+        headers={
+            "Cache-Control": "no-cache, no-store, must-revalidate",
+            "Pragma": "no-cache",
+            "Expires": "0",
+        },
+    )
+
+
 @app.exception_handler(StarletteHTTPException)
 async def custom_http_exception_handler(request: Request, exc: StarletteHTTPException):
     if exc.status_code == 404 and not request.url.path.startswith("/api"):
-        if os.path.exists("dist/index.html"):
-            return FileResponse("dist/index.html")
+        index_file = DIST_DIR / "index.html"
+        if index_file.is_file():
+            return _index_response(index_file)
     return JSONResponse(
         status_code=exc.status_code,
         content={"detail": exc.detail}
@@ -197,11 +210,22 @@ def serve_spa(full_path: str):
     if full_path:
         candidate = (DIST_DIR / full_path).resolve()
         if candidate.is_relative_to(DIST_DIR) and candidate.is_file():
-            return FileResponse(candidate)
+            # Assets compilados pelo Vite possuem hash no nome e podem ter cache longo
+            if full_path.startswith("assets/"):
+                return FileResponse(
+                    candidate,
+                    headers={"Cache-Control": "public, max-age=31536000, immutable"},
+                )
+            if candidate.name == "index.html":
+                return _index_response(candidate)
+            return FileResponse(
+                candidate,
+                headers={"Cache-Control": "public, max-age=3600"},
+            )
 
     index_file = DIST_DIR / "index.html"
     if index_file.is_file():
-        return FileResponse(index_file)
+        return _index_response(index_file)
 
     raise HTTPException(status_code=404, detail="Página não encontrada.")
 

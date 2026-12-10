@@ -31,9 +31,9 @@ describe('Componente Footer', () => {
     expect(handleNavigate).toHaveBeenCalledWith('/termos-uso');
   });
 
-  it('deve conter o texto de copyright da Aryaraj Automações e dados da empresa', () => {
+  it('deve conter o texto de copyright da Aryaraj Tecnologia e dados da empresa', () => {
     render(<Footer />);
-    expect(screen.getByText(/Aryaraj Automações\. Todos os direitos reservados\./i)).toBeInTheDocument();
+    expect(screen.getByText(/Aryaraj Tecnologia\. Todos os direitos reservados\./i)).toBeInTheDocument();
     expect(screen.getByText(/60\.204\.548 ARYARAJ ALVES FERNANDES - CNPJ/i)).toBeInTheDocument();
   });
 });

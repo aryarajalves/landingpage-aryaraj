@@ -7,7 +7,9 @@ Documento de regras de negócio e decisões estratégicas da plataforma Aryaraj 
 ## 1. Funil de Conversão e Roteamento (Linktree Hub `/`)
 
 * **Message Match da Bio:** A página inicial (`/`) deve priorizar a promessa de **Diagnóstico Técnico da Operação** feita nas redes sociais (Instagram/Reels).
-* **Hierarquia Visual:** O botão de ouro (Hero CTA) é o agendamento direto de diagnóstico 1 a 1 via WhatsApp. Os 4 serviços (API Oficial, IA WhatsApp, Aplicativos, Co-Produção) atuam como opções secundárias para quem já possui necessidade técnica pontual.
+* **Foco Único de Conversão (Caminho 1):** A `/` não exibe botões de fuga para subpáginas de serviços. Em vez disso, apresenta um resumo explicativo das 3 frentes de atuação (WhatsApp com API Oficial + IA, Aplicativos próprios e Co-Produção Tecnológica) e direciona exclusivamente para o **Diagnóstico 1 a 1 gratuito no WhatsApp** (botão principal no topo e botão de fechamento no rodapé do card).
+* **Páginas Específicas via Link Direto:** As rotas `/apioficial`, `/agente-whatsapp`, `/aplicativos` e `/coproducao` permanecem ativas para envio direto em atendimentos 1 a 1 pelo WhatsApp ou campanhas segmentadas.
+* **Marca Oficial:** `Aryaraj Tecnologia`.
 * **Número Oficial de Atendimento:** WhatsApp `558598259497`.
 
 ---

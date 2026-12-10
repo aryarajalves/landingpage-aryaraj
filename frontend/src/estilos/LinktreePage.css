@@ -214,6 +214,58 @@
   transform: translateX(4px);
 }
 
+.linktree-btn-bottom {
+  margin-top: 8px;
+  padding: 16px 20px;
+}
+
+/* Lista Explicativa das Soluções (sem links de fuga) */
+.linktree-solutions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+.linktree-solution-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  text-align: left;
+  padding: 13px 14px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid #e7e5e4;
+}
+
+.linktree-solution-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.linktree-solution-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.linktree-solution-text strong {
+  font-size: 0.9rem;
+  color: #1c1917;
+  font-weight: 700;
+}
+
+.linktree-solution-text span {
+  font-size: 0.78rem;
+  color: #57534e;
+  line-height: 1.45;
+}
+
 /* Blocos de Clareza do Diagnóstico & Apresentação */
 .linktree-diagnostic-info,
 .linktree-about-card {

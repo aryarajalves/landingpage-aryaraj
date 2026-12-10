@@ -1,13 +1,12 @@
 import React, { useEffect } from 'react';
 import '../estilos/LinktreePage.css';
-import { 
-  ArrowRight, 
-  ShieldCheck, 
-  Bot, 
-  Smartphone, 
-  Handshake, 
-  Sparkles, 
-  MessageCircle
+import {
+  ArrowRight,
+  Bot,
+  Smartphone,
+  Handshake,
+  Sparkles,
+  MessageCircle,
 } from 'lucide-react';
 import { trackClick } from '../utils/tracking';
 import { WHATSAPP_NUMBER } from '../config';
@@ -19,21 +18,10 @@ interface LinktreePageProps {
 
 const LinktreePage: React.FC<LinktreePageProps> = ({ onNavigate }) => {
   useEffect(() => {
-    document.title = 'Diagnóstico Técnico & Serviços • Aryaraj';
+    document.title = 'Diagnóstico Técnico • Aryaraj Tecnologia';
   }, []);
 
   const whatsappDiagnosticUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=Ol%C3%A1%20Aryaraj!%20Vim%20pelo%20Instagram%20e%20gostaria%20de%20agendar%20um%20diagn%C3%B3stico%20t%C3%A9cnico%20da%20minha%20opera%C3%A7%C3%A3o%20de%20infoproduto.`;
-
-  const handleNavigate = (path: string, eventName: string, e: React.MouseEvent<HTMLAnchorElement>) => {
-    e.preventDefault();
-    trackClick(eventName);
-    if (onNavigate) {
-      onNavigate(path);
-    } else {
-      window.history.pushState(null, '', path);
-      window.dispatchEvent(new PopStateEvent('popstate'));
-    }
-  };
 
   return (
     <div className="linktree-container" data-testid="linktree-page">
@@ -73,7 +61,7 @@ const LinktreePage: React.FC<LinktreePageProps> = ({ onNavigate }) => {
           Para infoprodutores que já têm audiência e querem vender sem travar na tecnologia.
         </p>
 
-        {/* Container de Links */}
+        {/* Container Principal */}
         <div className="linktree-links">
           {/* CTA Principal de Conversão (Hero Button - 1 a 1 via WhatsApp) */}
           <a
@@ -118,91 +106,69 @@ const LinktreePage: React.FC<LinktreePageProps> = ({ onNavigate }) => {
             </p>
           </div>
 
-          {/* Divisor Visual de Redução de Fricção (Opções Secundárias) */}
+          {/* Divisor Explicativo */}
           <div className="linktree-divider" data-testid="linktree-divider">
-            <span>Ou conheça nossas soluções específicas</span>
+            <span>O que posso estruturar na sua operação</span>
           </div>
 
-          {/* 1. API Oficial do WhatsApp */}
-          <a
-            href="/apioficial"
-            className="linktree-btn linktree-btn-secondary"
-            onClick={(e) => handleNavigate('/apioficial', 'linktree_btn_apioficial', e)}
-            data-testid="linktree-btn-apioficial"
-          >
-            <div className="linktree-btn-content">
-              <div className="linktree-btn-icon" style={{ color: '#059669' }}>
-                <ShieldCheck size={22} />
+          {/* Bloco Explicativo das Soluções (sem botões de fuga) */}
+          <div className="linktree-solutions-list" data-testid="linktree-solutions-summary">
+            <div className="linktree-solution-item">
+              <div className="linktree-solution-icon" style={{ color: '#059669', background: '#ecfdf5' }}>
+                <Bot size={20} />
               </div>
-              <div className="linktree-btn-text">
-                <span className="linktree-btn-title">API Oficial do WhatsApp</span>
-                <span className="linktree-btn-sub">Infraestrutura em nuvem, multi-atendentes e anti-ban</span>
+              <div className="linktree-solution-text">
+                <strong>WhatsApp blindado com IA</strong>
+                <span>API Oficial anti-ban + agente inteligente que atende, qualifica e vende 24/7.</span>
               </div>
             </div>
-            <ArrowRight size={18} />
-          </a>
 
-          {/* 2. Implementação de IA no WhatsApp */}
-          <a
-            href="/agente-whatsapp"
-            className="linktree-btn linktree-btn-secondary"
-            onClick={(e) => handleNavigate('/agente-whatsapp', 'linktree_btn_ia', e)}
-            data-testid="linktree-btn-ia"
-          >
-            <div className="linktree-btn-content">
-              <div className="linktree-btn-icon" style={{ color: '#7c3aed' }}>
-                <Bot size={22} />
+            <div className="linktree-solution-item">
+              <div className="linktree-solution-icon" style={{ color: '#0284c7', background: '#f0f9ff' }}>
+                <Smartphone size={20} />
               </div>
-              <div className="linktree-btn-text">
-                <span className="linktree-btn-title">Implementação de IA no WhatsApp</span>
-                <span className="linktree-btn-sub">Agentes inteligentes, qualificação e vendas 24/7</span>
+              <div className="linktree-solution-text">
+                <strong>Aplicativos para o seu infoproduto</strong>
+                <span>Ferramenta própria sob medida que resolve a dor da sua audiência e aumenta retenção.</span>
               </div>
             </div>
-            <ArrowRight size={18} />
-          </a>
 
-          {/* 3. Criação de Aplicativos para Infoproduto */}
-          <a
-            href="/aplicativos"
-            className="linktree-btn linktree-btn-secondary"
-            onClick={(e) => handleNavigate('/aplicativos', 'linktree_btn_apps', e)}
-            data-testid="linktree-btn-apps"
-          >
-            <div className="linktree-btn-content">
-              <div className="linktree-btn-icon" style={{ color: '#0284c7' }}>
-                <Smartphone size={22} />
+            <div className="linktree-solution-item">
+              <div className="linktree-solution-icon" style={{ color: '#4f46e5', background: '#eef2ff' }}>
+                <Handshake size={20} />
               </div>
-              <div className="linktree-btn-text">
-                <span className="linktree-btn-title">Criação de Aplicativos</span>
-                <span className="linktree-btn-sub">App próprio sob medida que resolve a dor da sua audiência</span>
+              <div className="linktree-solution-text">
+                <strong>Estrutura técnica completa (Co-produção ou Serviço)</strong>
+                <span>Você cuida do conteúdo e da audiência; eu cuido de toda a engenharia e tecnologia — em co-produção ou prestação de serviço.</span>
               </div>
             </div>
-            <ArrowRight size={18} />
-          </a>
+          </div>
 
-          {/* 4. Co-Produção Tecnológica */}
+          {/* CTA de Fechamento (Segundo botão de diagnóstico) */}
           <a
-            href="/coproducao"
-            className="linktree-btn linktree-btn-secondary"
-            onClick={(e) => handleNavigate('/coproducao', 'linktree_btn_coproducao', e)}
-            data-testid="linktree-btn-coproducao"
+            href={whatsappDiagnosticUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="linktree-btn linktree-btn-hero linktree-btn-bottom"
+            onClick={() => trackClick('linktree_btn_diagnostico_bottom')}
+            data-testid="linktree-btn-diagnostico-bottom"
           >
             <div className="linktree-btn-content">
-              <div className="linktree-btn-icon" style={{ color: '#4f46e5' }}>
-                <Handshake size={22} />
+              <div className="linktree-btn-icon hero-icon">
+                <MessageCircle size={24} />
               </div>
               <div className="linktree-btn-text">
-                <span className="linktree-btn-title">Co-Produção Tecnológica</span>
-                <span className="linktree-btn-sub">Apoio completo de Aryaraj e equipe técnica no seu projeto</span>
+                <span className="linktree-btn-title">Agendar Meu Diagnóstico Gratuito</span>
+                <span className="linktree-btn-sub">Fale direto comigo no WhatsApp (30 min, sem compromisso)</span>
               </div>
             </div>
-            <ArrowRight size={18} />
+            <ArrowRight size={22} className="linktree-hero-arrow" />
           </a>
         </div>
       </div>
 
       {/* Rodapé Oficial Padronizado */}
-      <Footer />
+      <Footer onNavigate={onNavigate} />
     </div>
   );
 };

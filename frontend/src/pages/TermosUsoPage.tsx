@@ -8,7 +8,7 @@ interface TermosUsoPageProps {
 
 const TermosUsoPage: React.FC<TermosUsoPageProps> = ({ onNavigate }) => {
   useEffect(() => {
-    document.title = 'Termos de Serviço - Aryaraj Automações';
+    document.title = 'Termos de Serviço - Aryaraj Tecnologia';
     window.scrollTo(0, 0);
   }, []);
 
@@ -92,7 +92,7 @@ const TermosUsoPage: React.FC<TermosUsoPageProps> = ({ onNavigate }) => {
             60.204.548 ARYARAJ ALVES FERNANDES - CNPJ 60.204.548/0001-85
           </div>
           <div>
-            &copy; 2026 Aryaraj Automações. Todos os direitos reservados.
+            &copy; 2026 Aryaraj Tecnologia. Todos os direitos reservados.
           </div>
         </div>
       </div>
