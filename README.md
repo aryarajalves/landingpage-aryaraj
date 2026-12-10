@@ -70,12 +70,12 @@ docker exec landing_page_backend pytest
 ## 📦 Imagem de Produção Docker Hub
 
 - **Repositório:** `aryalvesfernandes/landingpageapioficial`
-- **Versão Corrente:** `1.0.8`
+- **Versão Corrente:** `1.0.9`
 - **Comando de Pull:**
   ```bash
-  docker pull aryalvesfernandes/landingpageapioficial:1.0.8
+  docker pull aryalvesfernandes/landingpageapioficial:1.0.9
   ```
 
 ---
 
-Aryaraj Tecnologia v1.0.8 © 2026 • Tecnologia para Infoprodutos e Negócios Digitais (100% Responsivo Mobile)
+Aryaraj Tecnologia v1.0.9 © 2026 • Tecnologia para Infoprodutos e Negócios Digitais (100% Responsivo Mobile)
