@@ -11,6 +11,7 @@ import AreaDeMembrosPage from './pages/AreaDeMembrosPage';
 import SmartVslPage from './pages/SmartVslPage';
 import FormularioPersonalizadoPage from './pages/FormularioPersonalizadoPage';
 import ZapJordsPage from './pages/ZapJordsPage';
+import AgentFlowPage from './pages/AgentFlowPage';
 import AdminPanel from './components/AdminPanel';
 import { API_URL } from './config';
 
@@ -100,6 +101,11 @@ function App() {
   // Página explicativa do ZapJords (/zapjords)
   if (currentPath === '/zapjords' || currentPath === '/zapjords/') {
     return <ZapJordsPage onNavigate={navigate} />;
+  }
+
+  // Página explicativa do AgentFlow (/agentflow)
+  if (currentPath === '/agentflow' || currentPath === '/agentflow/') {
+    return <AgentFlowPage onNavigate={navigate} />;
   }
 
   // Slug da API Oficial (/apioficial)

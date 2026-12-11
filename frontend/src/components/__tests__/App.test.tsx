@@ -262,4 +262,15 @@ describe('Componente Principal App e Roteamento', () => {
     expect(screen.getByTestId('zapjords-page')).toBeInTheDocument();
     expect(screen.getByText(/API Oficial \+ CRM \+ Funis/i)).toBeInTheDocument();
   });
+
+  it('deve renderizar a página do AgentFlow na rota (/agentflow)', () => {
+    window.location = {
+      ...originalLocation,
+      pathname: '/agentflow',
+    } as any;
+
+    render(<App />);
+    expect(screen.getByTestId('agentflow-page')).toBeInTheDocument();
+    expect(screen.getByText(/Agentes de IA & RAG/i)).toBeInTheDocument();
+  });
 });

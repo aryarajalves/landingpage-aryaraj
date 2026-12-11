@@ -28,6 +28,10 @@ describe('Página FerramentasPage', () => {
     expect(zapJordsBtn).toHaveTextContent(/Ver Página de Vendas/i);
     expect(zapJordsBtn).toHaveAttribute('href', '/zapjords');
 
+    const agentFlowBtn = screen.getByTestId('tool-btn-agentflow');
+    expect(agentFlowBtn).toHaveTextContent(/Ver Página de Vendas/i);
+    expect(agentFlowBtn).toHaveAttribute('href', '/agentflow');
+
     const membrosBtn = screen.getByTestId('tool-btn-area-de-membros');
     expect(membrosBtn).toHaveTextContent(/Ver Página de Vendas/i);
     expect(membrosBtn).toHaveAttribute('href', '/area-de-membros');

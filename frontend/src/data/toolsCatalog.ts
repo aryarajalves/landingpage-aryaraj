@@ -31,7 +31,7 @@ export const TOOLS_CATALOG: ToolItem[] = [
     name: 'AgentFlow',
     description: 'Agentes de IA no WhatsApp treinados para qualificação, suporte e vendas 24/7.',
     status: 'ready',
-    salesPageUrl: '',
+    salesPageUrl: '/agentflow',
   },
   {
     id: 'zapgroup',
